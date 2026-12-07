@@ -1,24 +1,26 @@
 <?php
 /**
 *
-* @package MoT Failed Logins v2.2.0
-* @copyright (c) 2025 Mike-on-Tour
+* @package MoT Failed Logins v2.3.0
+* @copyright (c) 2025 - 2026 Mike-on-Tour
 * @license http://opensource.org/licenses/gpl-2.0.php GNU General Public License v2
 *
 */
+
 namespace mot\failedlogins;
 
 class ext extends \phpbb\extension\base
 {
-	protected $error_message = [];
-	protected $phpbb_min_ver = '3.3.5';
-	protected $phpbb_below_ver = '3.4.0@dev';
-	protected $php_min_ver = '8.0.30';
-	protected $php_below_ver = '8.6.0@dev';
-
 	public function is_enableable()
 	{
-		// Set the language element depending on the phpBB version (3.1.x uses the $user->lang object)
+		$error_messages	= array();
+
+		/* Get the extension's version restrictions */
+		$metadata	= $this->container->get('ext.manager')->create_extension_metadata_manager($this->extension_name)->get_metadata();
+		$php		= $this->get_ext_params($metadata['require']['php']);
+		$phpbb		= $this->get_ext_params($metadata['extra']['soft-require']['phpbb/phpbb']);
+
+		/* Set the language element depending on the phpBB version (3.1.x uses the $user->lang object) */
 		if (phpbb_version_compare(PHPBB_VERSION, '3.2.0', '<'))
 		{
 			$language = $this->container->get('user');
@@ -29,40 +31,44 @@ class ext extends \phpbb\extension\base
 			$language = $this->container->get('language');
 			$language->add_lang('mot_fl_ext_enable_error', 'mot/failedlogins');
 		}
-		$ext_name = $language->lang('MOT_FL_EXT_NAME');
 
-		// Check requirements
-		if (!$this->phpbb_requirement())
+		/* Check requirements */
+		if (! (phpbb_version_compare(PHP_VERSION, $php['min_ver'], $php['gt']) && phpbb_version_compare(PHP_VERSION, $php['below_ver'], $php['lt'])))
 		{
-			$this->error_message[] = $language->lang('MOT_FL_ERROR_MESSAGE_PHPBB_VERSION', $this->phpbb_min_ver, $this->phpbb_below_ver);
+			$error_messages[] = $language->lang('MOT_FL_PHP_VERSION_ERROR', $php['min_ver'], $php['below_ver']);
 		}
 
-		if (!$this->php_requirement())
+		if (! (phpbb_version_compare(PHPBB_VERSION, $phpbb['min_ver'], $phpbb['gt']) && phpbb_version_compare(PHPBB_VERSION, $phpbb['below_ver'], $phpbb['lt'])))
 		{
-			$this->error_message[] = $language->lang('MOT_FL_PHP_VERSION_ERROR', $this->php_min_ver, $this->php_below_ver);
+			$error_messages[] = $language->lang('MOT_FL_ERROR_MESSAGE_PHPBB_VERSION', $phpbb['min_ver'], $phpbb['below_ver']);
 		}
 
-		if (!empty($this->error_message))
+		if (!empty($error_messages))
 		{
-			// Insert general message at the beginning
-			array_unshift($this->error_message, $language->lang('MOT_FL_ERROR_EXTENSION_NOT_ENABLE', $ext_name));
-			// phpBB versions before 3.3.0 must use 'trigger_error'
+			/* Insert general message at the beginning */
+			array_unshift($error_messages, $language->lang('MOT_FL_ERROR_EXTENSION_NOT_ENABLE', $language->lang('MOT_FL_EXT_NAME')), '');
+			/* phpBB versions before 3.3.0 must use 'trigger_error' */
 			if (phpbb_version_compare(PHPBB_VERSION, '3.3.0', '<'))
 			{
-				$this->error_message = implode('<br>', $this->error_message);
-				trigger_error($this->error_message, E_USER_WARNING);
+				$error_messages = implode('<br>', $error_messages);
+				trigger_error($error_messages, E_USER_WARNING);
 			}
 		}
-		return empty($this->error_message) ? true : $this->error_message;
+		return empty($error_messages) ? true : $error_messages;
 	}
 
-	protected function phpbb_requirement()
+	/*
+	* Get the minimum and maximum versions of PHP and phpBB from the composer.json file and set the variables accordingly
+	*/
+	protected function get_ext_params($version_constraint)
 	{
-		return (phpbb_version_compare(PHPBB_VERSION, $this->phpbb_min_ver, '>=') && phpbb_version_compare(PHPBB_VERSION, $this->phpbb_below_ver, '<'));
-	}
-
-	protected function php_requirement()
-	{
-		return phpbb_version_compare(PHP_VERSION, $this->php_min_ver, '>=') && phpbb_version_compare(PHP_VERSION, $this->php_below_ver, '<');
+		$versions = html_entity_decode($version_constraint, ENT_COMPAT, 'UTF-8');
+		preg_match("/(?'gt'>=?)(?'min'\d+.\d+(.\d+)?),[ ]?(?'lt'<=?)(?'max'\d+.\d+(.\d+)?(@[a-z]{1,4})?)/", $versions, $matches);
+		return array(
+			'min_ver'	=> $matches['min'],
+			'gt'		=> $matches['gt'],
+			'below_ver'	=> $matches['max'],
+			'lt'		=> $matches['lt'],
+		);
 	}
 }

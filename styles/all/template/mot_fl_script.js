@@ -11,7 +11,3 @@ phpbb.addAjaxCallback('failedlogins.remove', function(data) {
 		$('#failedlogins').remove();
 	}
 });
-/*
-phpbb.alert('Failed Logins', 'data: ' + JSON.stringify(data));
-data: {"MESSAGE_TITLE":"Information","MESSAGE_TEXT":"Die fehlgeschlagenen Logins seit deinem letzten Besuch werden jetzt nicht mehr angezeigt.","S_USER_WARNING":false,"S_USER_NOTICE":true,"REFRESH_DATA":null}
-*/

@@ -1,8 +1,8 @@
 <?php
 /**
 *
-* @package MoT Failed Logins v2.2.0
-* @copyright (c) 2025 Mike-on-Tour
+* @package MoT Failed Logins v2.3.0
+* @copyright (c) 2025 - 2026 Mike-on-Tour
 * @license http://opensource.org/licenses/gpl-2.0.php GNU General Public License v2
 *
 */
@@ -16,8 +16,13 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
  */
 class listener implements EventSubscriberInterface
 {
-	public function __construct(protected \phpbb\db\driver\driver_interface $db, protected \phpbb\log\log $log, protected \phpbb\request\request $request, protected \phpbb\template\template $template,
-								protected \phpbb\user $user)
+	public function __construct(
+		protected \phpbb\db\driver\driver_interface $db,
+		protected \phpbb\log\log $log,
+		protected \phpbb\request\request $request,
+		protected \phpbb\template\template $template,
+		protected \phpbb\user $user
+	)
 	{
 	}
 
@@ -33,7 +38,6 @@ class listener implements EventSubscriberInterface
 
 	/**
 	 * Add language on user setup
-	 *
 	 */
 	public function load_language_on_setup(object $event)
 	{
@@ -47,7 +51,6 @@ class listener implements EventSubscriberInterface
 
 	/**
 	 * If login failed increment the counter
-	 *
 	 */
 	public function login_box_failed(object $event)
 	{
@@ -69,19 +72,19 @@ class listener implements EventSubscriberInterface
 
 	/**
 	 * Update failed logins to mot_failed_logins_count_last and clear mot_failed_logins_count on login
-	 * NOTE: This event will be triggered with every login, so a message about failed logins will be erased at the next login even if the "Remove message" button has not been activated!!!
 	 *
+	 * NOTE: This event will be triggered with every login, so a message about failed logins will be erased at the next login even if the "Remove message" button has not been activated!!!
 	 */
 	public function login_box_redirect()
 	{
-		$sql = 'UPDATE ' . USERS_TABLE . ' SET mot_failed_logins_count_last = mot_failed_logins_count, mot_failed_logins_count = 0
-			WHERE user_id = ' . (int) $this->user->data['user_id'];
+		$sql = 'UPDATE ' . USERS_TABLE . '
+				SET mot_failed_logins_count_last = mot_failed_logins_count, mot_failed_logins_count = 0
+				WHERE user_id = ' . (int) $this->user->data['user_id'];
 		$this->db->sql_query($sql);
 	}
 
 	/**
 	 * Display message to the user if there were failed login attempts
-	 *
 	 */
 	public function page_footer()
 	{
@@ -91,8 +94,9 @@ class listener implements EventSubscriberInterface
 		{
 			if (check_form_key('failedlogins_remove'))
 			{
-				$sql = 'UPDATE ' . USERS_TABLE . ' SET mot_failed_logins_count_last = 0
-					WHERE user_id = ' . (int) $this->user->data['user_id'];
+				$sql = 'UPDATE ' . USERS_TABLE . '
+						SET mot_failed_logins_count_last = 0
+						WHERE user_id = ' . (int) $this->user->data['user_id'];
 				$this->db->sql_query($sql);
 				if ($this->request->is_ajax())
 				{

@@ -4,6 +4,25 @@ All changes to `Failed Logins` will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [2.3.0] - 2026-12-06
+
+### Added
+-	A function to the `ext.php` file to get the minimum and maximum versions and their respective conditions from the `require` and `extra` sections of the `composer.json` file in
+	order to prevent errors due to the duplicate entries in those two files
+-	Dynamic JSON Badges to the `README.md` file to get the currently valid version information from the GitHub repository's tagged `composer.json` file
+
+### Changed
+-	Minimum version of phpBB to 3.3.9
+-	PHP compatibility to minimum version of PHP 8.1.34 and maximum version of 8.6.x
+-	Improved code readability in `event/listener.php`
+-	Improved and shortened the code in `ext.php` (many thanks to LukeWCS from phpBB.de for the work)
+
+### Fixed
+
+### Removed
+-	The `phpbb/phpbb` key and its value from the `require` section of the `composer.json` file
+  
+  
 ## [2.2.0] - 2025-11-25
 
 ### Added
@@ -11,7 +30,6 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 ### Changed
 -	Maximum PHP version to 8.5.x
 -	All constructor declarations to [Constructor Property Promotion](https://www.php.net/releases/8.0/de.php#constructor-property-promotion) (a new PHP feature starting with PHP 8.0)
--	Highlighted the `Please keep in mind that you have to save the settings first!` part of the test settings explanation in all ACP language files
 
 ### Fixed
 -	A problem with a PHP warning of an undefined array key `user_row` if the login failed with an invalid form message
