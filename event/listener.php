@@ -1,7 +1,7 @@
 <?php
 /**
 *
-* @package MoT Failed Logins v2.3.0
+* @package MoT Failed Logins v2.3.1
 * @copyright (c) 2025 - 2026 Mike-on-Tour
 * @license http://opensource.org/licenses/gpl-2.0.php GNU General Public License v2
 *
@@ -54,7 +54,7 @@ class listener implements EventSubscriberInterface
 	 */
 	public function login_box_failed(object $event)
 	{
-		if (isset($event['result']['user_row']) && $event['result']['user_row']['user_id'] > 1)
+		if (isset($event['result']['user_row']) && $event['result']['user_row']['user_id'] > 1 && $event['result']['status'] != LOGIN_ERROR_ACTIVE)
 		{
 			// Increment counter
 			$sql = 'UPDATE ' . USERS_TABLE . '
@@ -64,7 +64,7 @@ class listener implements EventSubscriberInterface
 
 			// Add to user log
 			$this->log->add('user', ANONYMOUS, $this->user->ip, 'MOT_FL_LOG_FAIL', time(), [
-				'reportee_id'	=> ANONYMOUS,
+				'reportee_id'	=> (int) $event['result']['user_row']['user_id'],
 				'username'		=> $event['username'],
 			]);
 		}
@@ -98,6 +98,10 @@ class listener implements EventSubscriberInterface
 						SET mot_failed_logins_count_last = 0
 						WHERE user_id = ' . (int) $this->user->data['user_id'];
 				$this->db->sql_query($sql);
+
+				/* Prevent the message from being displayed after clicking the close button if JS is deactivated */
+				$this->user->data['mot_failed_logins_count_last'] = 0;
+
 				if ($this->request->is_ajax())
 				{
 					trigger_error('MOT_FL_REMOVED');
@@ -115,10 +119,10 @@ class listener implements EventSubscriberInterface
 		// Display failed logins
 		if ($this->user->data['mot_failed_logins_count_last'])
 		{
-			add_form_key('failedlogins_remove');
+			add_form_key('failedlogins_remove', '_MOT_FL');
 			$this->template->assign_vars([
-				'U_REMOVE_MESSAGE'	=> generate_board_url() . '/' . $this->user->page['page'],
-				'FAILED_LOGINS'		=> (int) $this->user->data['mot_failed_logins_count_last'],
+				'MOT_FL_REMOVE_MESSAGE' 	=> generate_board_url() . '/' . $this->user->page['page'],
+				'MOT_FL_FAILED_LOGINS'		=> (int) $this->user->data['mot_failed_logins_count_last'],
 			]);
 		}
 	}

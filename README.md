@@ -1,10 +1,10 @@
 # Failed Logins
 
-![Dynamic JSON Badge](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/Mike-on-Tour/failedlogins/refs/tags/v2.3.0/composer.json?&query=version&label=Version&color=green)  
+![Dynamic JSON Badge](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/Mike-on-Tour/failedlogins/refs/tags/v2.3.1/composer.json?&query=version&label=Version&color=green)  
   
-![Dynamic JSON Badge](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/Mike-on-Tour/failedlogins/refs/tags/v2.3.0/composer.json?&query=extra.soft-require.phpbb/phpbb&label=phpBB&color=009BDF)  
+![Dynamic JSON Badge](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/Mike-on-Tour/failedlogins/refs/tags/v2.3.1/composer.json?&query=extra.soft-require.phpbb/phpbb&label=phpBB&color=009BDF)  
   
-![Dynamic JSON Badge](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/Mike-on-Tour/failedlogins/refs/tags/v2.3.0/composer.json?&query=require.php&label=PHP&color=blueviolet)  
+![Dynamic JSON Badge](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/Mike-on-Tour/failedlogins/refs/tags/v2.3.1/composer.json?&query=require.php&label=PHP&color=blueviolet)  
 
 [![Build Status](https://github.com/Mike-on-Tour/failedlogins/workflows/Tests/badge.svg)](https://github.com/Mike-on-Tour/failedlogins/actions)
 

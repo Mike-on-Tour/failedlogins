@@ -4,6 +4,25 @@ All changes to `Failed Logins` will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [2.3.1] - 2026-12-20
+
+### Added
+-	Added a line into the `event/listener.php` file's function `page_footer()` setting the number of failed logins within the user's data array to 0 in order to still close the
+	message after clicking the "Close message" button if JS is deactivated
+-	An additional condition in the `event/listener.php` file's `login_box_failed()` function to check for the error status of an deactivated user logging in to prevent this a
+	failed login attempt
+
+### Changed
+-	The reportee in the user log from `ANONYMOUS` to the user_id provided within event data
+-	Template variable missing a `MOT_FL_` prefix in `event/listener.php` and `styles/prosilver/template/event/overall_header_content_before.html`
+
+### Fixed
+-	Blocking user input forms if the message window is displayed due to the usage of `S_FORM_TOKEN` as its form key variable by defining a new variable `S_FORM_TOKEN_MOT_FL`
+-	A language error in `language/en/mot_fl_common.php`
+
+### Removed
+  
+  
 ## [2.3.0] - 2026-12-06
 
 ### Added

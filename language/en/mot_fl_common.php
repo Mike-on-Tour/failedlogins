@@ -1,8 +1,8 @@
 <?php
 /**
 *
-* @package MoT Failed Logins v2.0.0
-* @copyright (c) 2025 Mike-on-Tour
+* @package MoT Failed Logins v2.3.1
+* @copyright (c) 2025 - 2026 Mike-on-Tour
 * @license http://opensource.org/licenses/gpl-2.0.php GNU General Public License v2
 *
 */
@@ -38,5 +38,5 @@ $lang = array_merge($lang, [
 	],
 	'MOT_FL_LOG_FAIL'		=> '<strong>Failed login attempt</strong><br>» Username: %s',
 	'MOT_FL_REMOVE_MSG'		=> 'Delete message',
-	'MOT_FL_REMOVED'		=> 'The failed login attempts since your your last visit will no longer be displayed.'
+	'MOT_FL_REMOVED'		=> 'The failed login attempts since your last visit will no longer be displayed.'
 ]);

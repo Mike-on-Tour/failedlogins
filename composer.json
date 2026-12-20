@@ -3,8 +3,8 @@
 	"type": "phpbb-extension",
 	"description": "Log and count failed logins into the user log and display a message to the user.",
 	"homepage": "https://www.mike-on-tour.com",
-	"version": "2.3.0",
-	"time": "2026-12-06 12:11:57",
+	"version": "2.3.1",
+	"time": "2026-12-20 12:11:57",
 	"keywords": ["phpbb", "extension", "login", "security", "fail"],
 	"license": "GPL-2.0-only",
 	"authors": [
